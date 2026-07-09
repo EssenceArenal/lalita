@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lalitā Tripurā Sundarī — A Course in the Lalitā Sahasranāma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1F0B10;          /* lamp-lit maroon night */
+  --panel:#2E1219;
+  --panel-2:#3A1720;
+  --line:#5A2A30;
+  --gold:#D9A441;        /* temple brass */
+  --gold-bright:#F0C169;
+  --sindoor:#E24B33;     /* kumkum vermilion */
+  --rose:#F3D9CE;        /* dawn rose text */
+  --muted:#C79A8F;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--rose);
+  font-family:'Alegreya',Georgia,serif;
+  font-size:18px;
+  line-height:1.65;
+  background-image:radial-gradient(ellipse 90% 60% at 50% -10%, rgba(226,75,51,.14), transparent 60%);
+  min-height:100vh;
+}
+::selection{background:var(--sindoor);color:#fff}
+
+h1,h2,h3,.display{font-family:'Marcellus',serif;font-weight:400;letter-spacing:.02em;color:var(--gold-bright)}
+.ui{font-family:'Alegreya Sans',sans-serif}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* ---------- Hero ---------- */
+header.hero{padding:64px 0 40px;text-align:center;position:relative}
+.yantra{width:min(300px,70vw);height:auto;margin:0 auto 26px;display:block;filter:drop-shadow(0 0 22px rgba(217,164,65,.35))}
+@media (prefers-reduced-motion: no-preference){
+  .yantra .petals{transform-origin:250px 250px;animation:spin 160s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .yantra .bindu{animation:pulse 5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+}
+.eyebrow{font-family:'Alegreya Sans',sans-serif;text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;color:var(--sindoor);margin-bottom:14px}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.15;margin-bottom:10px}
+.hero-sub{color:var(--muted);max-width:620px;margin:0 auto;font-size:1.05rem}
+.hero-sanskrit{font-size:1.35rem;color:var(--gold);margin:18px 0 4px;letter-spacing:.04em}
+
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(31,11,16,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 22px;justify-content:center;flex-wrap:wrap}
+nav button{
+  font-family:'Alegreya Sans',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.05em;
+  background:none;border:1px solid transparent;color:var(--muted);
+  padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .2s;
+}
+nav button:hover{color:var(--rose);border-color:var(--line)}
+nav button.active{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+nav button:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+
+/* ---------- Sections ---------- */
+main{padding:44px 0 90px}
+section.page{display:none;animation:fade .45s ease}
+section.page.visible{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 8px}
+.section-note{color:var(--muted);margin-bottom:28px;max-width:640px}
+h3{font-size:1.2rem;color:var(--gold);margin:30px 0 8px}
+p{margin-bottom:14px;max-width:680px}
+em{color:var(--gold-bright);font-style:italic}
+.rule{border:none;border-top:1px solid var(--line);margin:34px 0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+.verse{
+  background:var(--panel-2);border-left:3px solid var(--sindoor);border-radius:0 var(--radius) var(--radius) 0;
+  padding:18px 22px;margin:18px 0;font-size:1.08rem;color:var(--gold-bright);font-style:italic;max-width:680px;
+}
+.verse .trans{display:block;margin-top:8px;color:var(--rose);font-style:normal;font-size:.95rem}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+
+/* ---------- Names browser ---------- */
+.group-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.chip{
+  font-family:'Alegreya Sans',sans-serif;font-size:.82rem;font-weight:500;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .2s;
+}
+.chip:hover{color:var(--rose);border-color:var(--gold)}
+.chip.active{background:var(--sindoor);border-color:var(--sindoor);color:#fff}
+.name-row{
+  display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:baseline;
+  padding:16px 6px;border-bottom:1px solid var(--line);
+}
+.name-row:last-child{border-bottom:none}
+.name-num{font-family:'Alegreya Sans',sans-serif;font-size:.8rem;color:var(--sindoor);text-align:right}
+.name-iast{font-family:'Marcellus',serif;font-size:1.15rem;color:var(--gold-bright);margin-bottom:2px}
+.name-meaning{color:var(--rose);font-size:.98rem;max-width:640px}
+.group-desc{color:var(--muted);font-style:italic;margin-bottom:10px;max-width:660px}
+
+/* ---------- Practice / flashcards ---------- */
+.practice-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+select{
+  font-family:'Alegreya Sans',sans-serif;font-size:.9rem;background:var(--panel);color:var(--rose);
+  border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;
+}
+.btn{
+  font-family:'Alegreya Sans',sans-serif;font-weight:600;font-size:.92rem;letter-spacing:.03em;
+  background:var(--gold);color:var(--bg);border:none;border-radius:999px;
+  padding:11px 24px;cursor:pointer;transition:transform .15s, background .2s;
+}
+.btn:hover{background:var(--gold-bright);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.ghost:hover{background:rgba(217,164,65,.12);transform:none}
+.btn.sindoor{background:var(--sindoor);color:#fff}
+.btn.sindoor:hover{background:#F0654C}
+
+.flash-stage{perspective:1200px;max-width:560px;margin:0 auto}
+.flashcard{
+  position:relative;width:100%;min-height:280px;cursor:pointer;
+  transform-style:preserve-3d;transition:transform .55s;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);
+  border:1px solid var(--gold);background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:34px;text-align:center;box-shadow:var(--shadow);
+}
+.face.back{transform:rotateY(180deg);border-color:var(--sindoor)}
+.face .label{font-family:'Alegreya Sans',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.28em;color:var(--sindoor);margin-bottom:16px}
+.face .big{font-family:'Marcellus',serif;font-size:1.6rem;color:var(--gold-bright);line-height:1.3}
+.face .med{font-size:1.15rem;color:var(--rose);line-height:1.5}
+.flash-controls{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.flash-count{text-align:center;font-family:'Alegreya Sans',sans-serif;font-size:.85rem;color:var(--muted);margin-top:16px}
+
+.mala{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:560px;margin:22px auto 0}
+.bead{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .3s}
+.bead.done{background:var(--gold)}
+.bead.now{background:var(--sindoor);box-shadow:0 0 8px var(--sindoor)}
+
+/* ---------- Quiz ---------- */
+.quiz-q{font-family:'Marcellus',serif;font-size:1.35rem;color:var(--gold-bright);margin:6px 0 20px;line-height:1.4}
+.quiz-opts{display:grid;gap:12px;max-width:640px}
+.opt{
+  text-align:left;font-family:'Alegreya',serif;font-size:1rem;color:var(--rose);
+  background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:14px 18px;cursor:pointer;transition:all .2s;line-height:1.45;
+}
+.opt:hover{border-color:var(--gold)}
+.opt.correct{border-color:var(--gold);background:rgba(217,164,65,.16)}
+.opt.wrong{border-color:var(--sindoor);background:rgba(226,75,51,.14)}
+.opt:disabled{cursor:default}
+.quiz-meta{font-family:'Alegreya Sans',sans-serif;font-size:.85rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.2em}
+.quiz-feedback{margin-top:18px;font-style:italic;color:var(--gold);min-height:1.5em}
+.score-big{font-family:'Marcellus',serif;font-size:3rem;color:var(--gold-bright);text-align:center;margin:10px 0}
+
+footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .display{color:var(--gold);font-size:1.05rem;margin-bottom:6px}
+
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .name-row{grid-template-columns:44px 1fr;gap:10px}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="yantra" viewBox="0 0 500 500" role="img" aria-label="Stylized Sri Yantra">
+      <g fill="none" stroke="#D9A441" stroke-width="1.6">
+        <rect x="30" y="30" width="440" height="440" opacity=".5"/>
+        <rect x="48" y="48" width="404" height="404" opacity=".35"/>
+        <circle cx="250" cy="250" r="185" opacity=".55"/>
+        <g class="petals" opacity=".7">
+          <g id="petal-ring"></g>
+        </g>
+        <circle cx="250" cy="250" r="150" opacity=".55"/>
+        <!-- interlocking triangles -->
+        <polygon points="250,115 133,318 367,318" stroke="#E24B33" opacity=".9"/>
+        <polygon points="250,385 133,182 367,182" opacity=".9"/>
+        <polygon points="250,152 160,300 340,300"/>
+        <polygon points="250,348 160,200 340,200" stroke="#E24B33" opacity=".8"/>
+        <polygon points="250,190 195,282 305,282" opacity=".8"/>
+        <polygon points="250,310 195,218 305,218"/>
+      </g>
+      <circle class="bindu" cx="250" cy="250" r="6" fill="#F0C169"/>
+    </svg>
+    <p class="eyebrow">A self-paced course in Śrī Vidyā devotion</p>
+    <h1>Lalitā Tripurā Sundarī</h1>
+    <p class="hero-sanskrit">oṁ śrī mātre namaḥ</p>
+    <p class="hero-sub">Learn the story, the structure, and the sacred names of the Lalitā Sahasranāma — then practice them with flashcards and a quiz until they live in your memory.</p>
+  </div>
+</header>
+
+<nav class="ui" aria-label="Course sections">
+  <div class="wrap">
+    <button class="active" data-page="devi">The Devī</button>
+    <button data-page="story">The Story</button>
+    <button data-page="structure">The Hymn</button>
+    <button data-page="names">The Names</button>
+    <button data-page="practice">Flashcards</button>
+    <button data-page="quiz">Quiz</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============ PAGE: THE DEVI ============ -->
+<section class="page visible" id="page-devi">
+  <h2>Who is Lalitā Tripurā Sundarī?</h2>
+  <p class="section-note">Begin here — the vision of the Goddess that the thousand names describe.</p>
+
+  <p><em>Lalitā</em> means "She who plays" — the one for whom the whole universe is effortless, loving play (<em>līlā</em>). <em>Tripurā Sundarī</em> means "the Beauty of the Three Cities": she is supreme beauty presiding over every triad — the three worlds, the three states of waking, dream, and deep sleep, the three energies of will (<em>icchā</em>), knowledge (<em>jñāna</em>), and action (<em>kriyā</em>).</p>
+
+  <p>In the Śrī Vidyā tradition she is the highest reality itself in the form of the Divine Mother — not a goddess among goddesses, but <em>Mahātripurasundarī</em>, the supreme consciousness (<em>cit-śakti</em>) whose radiance appears as the world. She is worshipped in three forms: as an image (her red, radiant form), as sound (the Pañcadaśī mantra), and as geometry (the Śrī Cakra, the yantra above).</p>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="card">
+      <h3>Her form</h3>
+      <p style="margin-bottom:0">She is the color of the rising dawn sun (<em>aruṇa</em>), seated on the lap of Śiva-Kāmeśvara. In her four hands she holds a noose of love, a goad of discernment, a bow of sugarcane that is the mind, and five flower arrows that are the five senses. Her gentle smile floods even Śiva's heart.</p>
+    </div>
+    <div class="card">
+      <h3>Her abode</h3>
+      <p style="margin-bottom:0">She dwells in Śrīnagara, the jeweled city atop Mount Meru, within a palace built of <em>cintāmaṇi</em> — wish-fulfilling gem. In the body of the practitioner, that palace is the <em>sahasrāra</em>, the thousand-petaled lotus at the crown, which she reaches by rising through the six chakras.</p>
+    </div>
+    <div class="card">
+      <h3>Her weapons, inwardly</h3>
+      <p style="margin-bottom:0">The noose is attachment (<em>rāga</em>), the goad is aversion (<em>krodha</em>), the bow is the mind (<em>manas</em>), the arrows are the five subtle senses (<em>tanmātras</em>). She holds them all — meaning she holds the whole apparatus of our experience, and can turn it toward liberation.</p>
+    </div>
+    <div class="card">
+      <h3>Her worship</h3>
+      <p style="margin-bottom:0">Chanting the Lalitā Sahasranāma — daily, or on Fridays, full moons, and Navarātri — is one of the most beloved practices in her tradition. Each name is treated as a mantra, traditionally offered with kumkum or flowers: <em>oṁ śrī mātre namaḥ</em>, "salutations to the auspicious Mother."</p>
+    </div>
+  </div>
+
+  <div class="verse">
+    sarvāruṇā&#8217;navadyāṅgī sarvābharaṇa-bhūṣitā
+    <span class="trans">"Entirely dawn-rose in color, faultless in every limb, adorned with every ornament." — names 49–51</span>
+  </div>
+</section>
+
+<!-- ============ PAGE: THE STORY ============ -->
+<section class="page" id="page-story">
+  <h2>How the thousand names came to be</h2>
+  <p class="section-note">The Lalitā Sahasranāma appears in the Brahmāṇḍa Purāṇa, framed by two stories: the hymn's revelation, and the Devī's great battle.</p>
+
+  <div class="card">
+    <h3>Hayagrīva teaches Agastya</h3>
+    <p>The sage Agastya, grieved by the suffering of the world, approaches Hayagrīva — Viṣṇu in his horse-headed form, the keeper of all sacred knowledge. Hayagrīva teaches him the glory of Lalitā, but withholds one thing: the thousand names. Only when Agastya asks with complete devotion does Hayagrīva reveal them, explaining that these names were composed not by any human poet but by the eight <em>Vāg-devatās</em> — the goddesses of speech (Vaśinī and her companions) — at Lalitā's own command.</p>
+    <p style="margin-bottom:0">This is why the tradition holds the hymn to be flawless: it is the Goddess describing herself, through the powers of speech themselves.</p>
+  </div>
+
+  <div class="card">
+    <h3>The birth of Lalitā</h3>
+    <p>After Śiva burned Kāma, the god of desire, to ash with the fire of his third eye, a being arose from those ashes: <em>Bhaṇḍāsura</em> — "the demon of the shell," desire deformed into ego. He won a boon that half the strength of any opponent would drain into him, conquered the worlds, and made existence gray and joyless: without desire, nothing moved, nothing loved, nothing grew.</p>
+    <p style="margin-bottom:0">The gods performed a great fire rite, and from the fire-pit of pure consciousness (<em>cidagni-kuṇḍa</em>) the Devī arose — radiant as a thousand rising suns, ready to act for the gods' cause. This is exactly how the Sahasranāma begins: <em>Śrī Mātā, Śrī Mahārājñī... cidagni-kuṇḍa-sambhūtā, devakārya-samudyatā</em>.</p>
+  </div>
+
+  <div class="card">
+    <h3>The war with Bhaṇḍāsura</h3>
+    <p>Lalitā rides out on the Cakrarāja chariot with her generals: <em>Mantriṇī</em> (Śyāmalā, minister of wisdom), <em>Daṇḍanāthā</em> (Vārāhī, commander of power), and countless Śakti armies. Her daughter <em>Bālā</em> slays Bhaṇḍa's sons; from her glance at Kāmeśvara's face <em>Gaṇeśa</em> is born to shatter the demon's obstacle-machine; from her fingernails spring the ten avatāras of Viṣṇu.</p>
+    <p style="margin-bottom:0">Finally, with the Kāmeśvara missile, she burns Bhaṇḍāsura and his city Śūnyaka ("emptiness") — and then, at the gods' request, revives Kāma, restoring desire to the world in its rightful, sacred place. Inwardly, the whole war is read as the destruction of the ego and the restoration of love.</p>
+  </div>
+
+  <div class="verse">
+    bhaṇḍāsura-vadhodyuktā-śakti-senā-samanvitā
+    <span class="trans">"Accompanied by armies of Śaktis, intent on the destruction of Bhaṇḍāsura." — name 65</span>
+  </div>
+</section>
+
+<!-- ============ PAGE: STRUCTURE ============ -->
+<section class="page" id="page-structure">
+  <h2>The architecture of the hymn</h2>
+  <p class="section-note">The Sahasranāma is not a list — it is a guided meditation with a deliberate shape. Knowing the map makes memorization far easier.</p>
+
+  <h3>One thousand names, none repeated</h3>
+  <p>The hymn contains exactly 1,000 names in 182½ verses (<em>ślokas</em>), composed in the <em>anuṣṭubh</em> meter. Remarkably, no name is ever repeated, and no filler words are used to pad the meter — a feature commentators cite as proof of its divine composition. The great 18th-century commentary of <em>Bhāskararāya</em>, the Saubhāgya-bhāskara, remains the classic guide to the names' meanings.</p>
+
+  <h3>The journey of the names</h3>
+  <div class="card">
+    <p><strong style="color:var(--gold)">Names 1–51 · The vision.</strong> The hymn opens with her essence (Mother, Empress) and her birth from the fire of consciousness, then describes her beauty from crown to feet — hair, brow, eyes, smile, down to her lotus feet whose nail-light dispels the darkness of those who bow.</p>
+    <p><strong style="color:var(--gold)">Names 52–63 · Her world.</strong> Her seat on Śiva's lap, her city on Meru, the cintāmaṇi palace, the kadamba forest, the ocean of nectar.</p>
+    <p><strong style="color:var(--gold)">Names 64–84 · The battle.</strong> The war with Bhaṇḍāsura, her generals and armies, the birth of Gaṇeśa, the final missile, the revival of Kāma.</p>
+    <p><strong style="color:var(--gold)">Names 85–111 · The subtle form.</strong> Her identity with the Pañcadaśī mantra, the secret Kaula and Samaya paths, and the ascent of Kuṇḍalinī: piercing the knots of Brahmā, Viṣṇu, and Rudra, rising above the six chakras to shower nectar from the sahasrāra.</p>
+    <p style="margin-bottom:0"><strong style="color:var(--gold)">Names 112–1000 · The absolute.</strong> The longest movement: her cosmic functions (creation, preservation, dissolution, concealment, grace), her fierce and gentle forms, and pure philosophy — until the hymn closes with <em>Śiva-śakty-aikya-rūpiṇī</em>, "whose form is the union of Śiva and Śakti," and finally <em>Lalitāmbikā</em>, "Mother Lalitā."</p>
+  </div>
+
+  <h3>How it is traditionally chanted</h3>
+  <p>A full recitation opens with a <em>dhyāna</em> (visualization verse), such as the beloved <em>sindūrāruṇa-vigrahāṁ tri-nayanāṁ...</em> — "I meditate on the Mother, her body dawn-red as sindūra, three-eyed, crowned with a jeweled diadem bearing the crescent moon, her face lit with a gentle smile." Each name is a mantra in the dative case with <em>oṁ</em> and <em>namaḥ</em>: <em>oṁ śrī mātre namaḥ, oṁ śrī mahārājñyai namaḥ...</em> In verse form, the names simply flow in the nominative, which is what you will learn here.</p>
+
+  <h3>Tips for practice</h3>
+  <div class="card">
+    <p><strong style="color:var(--gold)">Learn in clusters.</strong> The names come in linked runs — head-to-toe beauty, the battle sequence, the chakra ascent. Memorize a cluster's story and the names hang on it naturally.</p>
+    <p><strong style="color:var(--gold)">Sound before meaning.</strong> Chant a group aloud several times for rhythm first; the anuṣṭubh meter carries you. Then attach the meanings with the flashcards.</p>
+    <p><strong style="color:var(--gold)">Small and daily.</strong> Ten names a day, reviewed with the mala counter in the practice tab, completes the first 108 in under two weeks.</p>
+    <p style="margin-bottom:0"><strong style="color:var(--gold)">Pronunciation.</strong> In the IAST spelling used here: <em>ā ī ū</em> are long vowels, <em>ś</em> and <em>ṣ</em> are "sh" sounds, <em>c</em> is "ch" as in <em>church</em>, <em>ṛ</em> is a rolled "ri", and <em>ṁ/ṃ</em> nasalizes the vowel before it.</p>
+  </div>
+
+  <div class="verse">
+    sindūrāruṇa-vigrahāṁ tri-nayanāṁ māṇikya-mauli-sphurat-<br>tārā-nāyaka-śekharāṁ smita-mukhīm āpīna-vakṣoruhām
+    <span class="trans">From the dhyāna: "Her form dawn-red as sindūra, three-eyed, her ruby crown blazing with the crescent moon, her face gently smiling..."</span>
+  </div>
+</section>
+
+<!-- ============ PAGE: NAMES ============ -->
+<section class="page" id="page-names">
+  <h2>The first 108 names</h2>
+  <p class="section-note">The opening 108 names — itself a complete, traditional number for japa — arranged in their natural thematic clusters. Read a cluster, then head to the flashcards to practice it.</p>
+  <div class="group-tabs ui" id="group-tabs"></div>
+  <p class="group-desc" id="group-desc"></p>
+  <div class="card" id="names-list" style="padding:10px 24px"></div>
+</section>
+
+<!-- ============ PAGE: PRACTICE ============ -->
+<section class="page" id="page-practice">
+  <h2>Flashcard practice</h2>
+  <p class="section-note">Tap the card to flip between name and meaning. Each card you complete lights a bead on the 108-bead mala.</p>
+  <div class="practice-bar ui">
+    <label for="flash-group" style="color:var(--muted);font-size:.9rem">Practice set:</label>
+    <select id="flash-group"></select>
+    <select id="flash-dir">
+      <option value="n2m">Show name → recall meaning</option>
+      <option value="m2n">Show meaning → recall name</option>
+    </select>
+    <button class="btn ghost" id="flash-shuffle">Shuffle</button>
+  </div>
+  <div class="flash-stage">
+    <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard — press Enter to flip">
+      <div class="face front">
+        <div class="label" id="front-label">Name</div>
+        <div class="big" id="front-text"></div>
+      </div>
+      <div class="face back">
+        <div class="label" id="back-label">Meaning</div>
+        <div class="med" id="back-text"></div>
+      </div>
+    </div>
+    <div class="flash-controls">
+      <button class="btn ghost" id="flash-prev">← Previous</button>
+      <button class="btn" id="flash-flip">Flip card</button>
+      <button class="btn sindoor" id="flash-next">Got it → next</button>
+    </div>
+    <div class="flash-count" id="flash-count"></div>
+    <div class="mala" id="mala" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ PAGE: QUIZ ============ -->
+<section class="page" id="page-quiz">
+  <h2>Test yourself</h2>
+  <p class="section-note">Ten questions drawn from the set you choose. Match names to meanings and meanings to names.</p>
+  <div class="practice-bar ui">
+    <label for="quiz-group" style="color:var(--muted);font-size:.9rem">Quiz set:</label>
+    <select id="quiz-group"></select>
+    <button class="btn" id="quiz-start">Start quiz</button>
+  </div>
+  <div id="quiz-box" style="display:none">
+    <div class="card">
+      <div class="quiz-meta" id="quiz-meta"></div>
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>
+  <div id="quiz-result" style="display:none">
+    <div class="card" style="text-align:center">
+      <div class="quiz-meta">Your result</div>
+      <div class="score-big" id="quiz-score"></div>
+      <p id="quiz-remark" style="max-width:100%"></p>
+      <button class="btn" id="quiz-again">Practice again</button>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="display">oṁ śrī lalitāmbikāyai namaḥ</p>
+    <p>May the study of her names be sweet. · Names 1–108 of the Lalitā Sahasranāma, Brahmāṇḍa Purāṇa</p>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA: names 1–108 in thematic groups ================= */
+const GROUPS = [
+{
+id:"g1", title:"1–13 · Her arising", desc:"The Mother's essence and her birth from the fire of consciousness, armed with noose, goad, bow, and arrows.",
+names:[
+[1,"Śrī Mātā","The auspicious Mother of all"],
+[2,"Śrī Mahārājñī","The great Empress of the universe"],
+[3,"Śrīmat-siṁhāsaneśvarī","The sovereign of the glorious lion-throne"],
+[4,"Cidagni-kuṇḍa-sambhūtā","Born from the fire-pit of pure consciousness"],
+[5,"Devakārya-samudyatā","Arisen to accomplish the purpose of the gods"],
+[6,"Udyad-bhānu-sahasrābhā","Radiant as a thousand rising suns"],
+[7,"Caturbāhu-samanvitā","Endowed with four arms"],
+[8,"Rāgasvarūpa-pāśāḍhyā","Holding the noose that is desire itself"],
+[9,"Krodhākārāṅkuśojjvalā","Shining with the goad that is aversion"],
+[10,"Manorūpekṣu-kodaṇḍā","Bearing the sugarcane bow that is the mind"],
+[11,"Pañcatanmātra-sāyakā","Whose five arrows are the five subtle senses"],
+[12,"Nijāruṇa-prabhāpūra-majjad-brahmāṇḍa-maṇḍalā","Whose rosy radiance floods and immerses the whole universe"],
+[13,"Campakāśoka-punnāga-saugandhika-lasat-kacā","Whose hair shines with champaka, aśoka, punnāga and saugandhika blossoms"]
+]},
+{
+id:"g2", title:"14–29 · Her face", desc:"The head-to-toe description begins: crown, brow, eyes, nose, ears, cheeks, lips, teeth, speech, and smile.",
+names:[
+[14,"Kuruvinda-maṇi-śreṇī-kanat-koṭīra-maṇḍitā","Crowned with a diadem glittering with rows of rubies"],
+[15,"Aṣṭamī-candra-vibhrāja-dalika-sthala-śobhitā","Whose forehead shines like the crescent moon of the eighth night"],
+[16,"Mukha-candra-kalaṅkābha-mṛganābhi-viśeṣakā","Whose musk mark adorns her moon-face like the moon's own mark"],
+[17,"Vadana-smara-māṅgalya-gṛha-toraṇa-cillikā","Whose brows arch like gateways to the auspicious house of Love that is her face"],
+[18,"Vaktra-lakṣmī-parīvāha-calan-mīnābha-locanā","Whose eyes move like fish in the streaming beauty of her face"],
+[19,"Navacampaka-puṣpābha-nāsādaṇḍa-virājitā","Whose graceful nose is like a fresh champaka bud"],
+[20,"Tārākānti-tiraskāri-nāsābharaṇa-bhāsurā","Whose nose-jewel outshines the light of the stars"],
+[21,"Kadamba-mañjarī-kḷpta-karṇapūra-manoharā","Charming with kadamba blossoms adorning her ears"],
+[22,"Tāṭaṅka-yugalī-bhūta-tapanoḍupa-maṇḍalā","Who wears the sun and moon as her pair of earrings"],
+[23,"Padmarāga-śilādarśa-paribhāvi-kapolabhūḥ","Whose cheeks outshine mirrors of ruby"],
+[24,"Navavidruma-bimba-śrī-nyakkāri-radanacchadā","Whose lips put fresh coral and bimba fruit to shame"],
+[25,"Śuddha-vidyāṅkurākāra-dvijapaṅkti-dvayojjvalā","Whose two rows of teeth gleam like sprouting shoots of pure knowledge"],
+[26,"Karpūra-vīṭikāmoda-samākarṣi-digantarā","The camphor fragrance of whose betel draws all the directions to her"],
+[27,"Nija-sallāpa-mādhurya-vinirbhartsita-kacchapī","The sweetness of whose speech surpasses Sarasvatī's vīṇā"],
+[28,"Manda-smita-prabhāpūra-majjat-kāmeśa-mānasā","The flood of whose gentle smile immerses the heart of Kāmeśvara (Śiva)"],
+[29,"Anākalita-sādṛśya-cibuka-śrī-virājitā","Resplendent with a chin whose beauty has no comparison"]
+]},
+{
+id:"g3", title:"30–51 · Her form", desc:"From her sacred marriage-thread down to her lotus feet — and the summary: all-rosy, faultless, fully adorned.",
+names:[
+[30,"Kāmeśa-baddha-māṅgalya-sūtra-śobhita-kandharā","Whose neck is adorned with the marriage thread tied by Kāmeśvara"],
+[31,"Kanakāṅgada-keyūra-kamanīya-bhujānvitā","Whose lovely arms wear golden bracelets and armlets"],
+[32,"Ratnagraiveya-cintāka-lola-muktā-phalānvitā","Wearing a gem necklace with a swaying pearl pendant"],
+[33,"Kāmeśvara-prema-ratna-maṇi-pratipaṇa-stanī","Whose breasts are the price she pays for the jewel of Kāmeśvara's love"],
+[34,"Nābhyālavāla-romāli-latā-phala-kucadvayī","Whose breasts are fruits on the creeper of down rising from the basin of her navel"],
+[35,"Lakṣya-roma-latā-dhāratā-samunneya-madhyamā","Whose slender waist can only be inferred from the line of hair it bears"],
+[36,"Stanabhāra-dalan-madhya-paṭṭabandha-valitrayā","Whose three skin-folds are a belt supporting a waist bending under her bosom"],
+[37,"Aruṇāruṇa-kausumbha-vastra-bhāsvat-kaṭītaṭī","Whose hips glow in a garment red as the dawn"],
+[38,"Ratna-kiṅkiṇikā-ramya-raśanā-dāma-bhūṣitā","Adorned with a girdle charming with small gem bells"],
+[39,"Kāmeśa-jñāta-saubhāgya-mārdavoru-dvayānvitā","The softness of whose thighs is known only to Kāmeśvara"],
+[40,"Māṇikya-makuṭākāra-jānudvaya-virājitā","Whose two knees shine like crowns of ruby"],
+[41,"Indragopa-parikṣipta-smara-tūṇābha-jaṅghikā","Whose calves gleam like Kāma's quiver studded with glowing indragopa insects"],
+[42,"Gūḍhagulphā","Whose ankles are gracefully rounded"],
+[43,"Kūrma-pṛṣṭha-jayiṣṇu-prapadānvitā","The arch of whose feet rivals the tortoise's back"],
+[44,"Nakha-dīdhiti-sañchanna-namajjana-tamoguṇā","The light of whose toenails dispels the darkness of those who bow to her"],
+[45,"Padadvaya-prabhājāla-parākṛta-saroruhā","The radiance of whose feet defeats the lotus"],
+[46,"Śiñjāna-maṇi-mañjīra-maṇḍita-śrī-padāmbujā","Whose lotus feet are adorned with tinkling jeweled anklets"],
+[47,"Marālī-manda-gamanā","Whose gait is gentle as a swan's"],
+[48,"Mahālāvaṇya-śevadhiḥ","The treasure-house of supreme beauty"],
+[49,"Sarvāruṇā","Entirely rosy as the dawn"],
+[50,"Anavadyāṅgī","Whose every limb is faultless"],
+[51,"Sarvābharaṇa-bhūṣitā","Adorned with every ornament"]
+]},
+{
+id:"g4", title:"52–63 · Her abode", desc:"On Śiva's lap, atop Mount Meru, in the cintāmaṇi palace, the kadamba forest, the ocean of nectar.",
+names:[
+[52,"Śiva-kāmeśvarāṅkasthā","Seated on the lap of Śiva as Kāmeśvara"],
+[53,"Śivā","The auspicious one, inseparable from Śiva"],
+[54,"Svādhīna-vallabhā","Whose beloved is devoted to her alone"],
+[55,"Sumeru-madhya-śṛṅgasthā","Dwelling on the central peak of Mount Meru"],
+[56,"Śrīman-nagara-nāyikā","The mistress of Śrīnagara, the glorious city"],
+[57,"Cintāmaṇi-gṛhāntasthā","Residing in the palace of wish-fulfilling gem"],
+[58,"Pañca-brahmāsana-sthitā","Seated on a throne formed of the five Brahmas"],
+[59,"Mahāpadmāṭavī-saṁsthā","Abiding in the great lotus forest"],
+[60,"Kadamba-vana-vāsinī","Dwelling in the kadamba grove"],
+[61,"Sudhā-sāgara-madhyasthā","Standing in the midst of the ocean of nectar"],
+[62,"Kāmākṣī","She whose eyes are full of love"],
+[63,"Kāmadāyinī","The granter of all desires"]
+]},
+{
+id:"g5", title:"64–84 · The battle", desc:"The war with Bhaṇḍāsura: her generals, her armies, the birth of Gaṇeśa, and the final missile of Kāmeśvara.",
+names:[
+[64,"Devarṣi-gaṇa-saṅghāta-stūyamānātma-vaibhavā","Whose glory is hymned by hosts of gods and sages"],
+[65,"Bhaṇḍāsura-vadhodyuktā-śakti-senā-samanvitā","Accompanied by Śakti armies intent on slaying Bhaṇḍāsura"],
+[66,"Sampatkarī-samārūḍha-sindhura-vraja-sevitā","Attended by herds of elephants commanded by Sampatkarī"],
+[67,"Aśvārūḍhādhiṣṭhitāśva-koṭi-koṭibhir-āvṛtā","Surrounded by countless cavalry under Aśvārūḍhā"],
+[68,"Cakrarāja-rathārūḍha-sarvāyudha-pariṣkṛtā","Mounted on the Cakrarāja chariot, equipped with every weapon"],
+[69,"Geyacakra-rathārūḍha-mantriṇī-parisevitā","Served by Mantriṇī riding the Geyacakra chariot"],
+[70,"Kiricakra-rathārūḍha-daṇḍanāthā-puraskṛtā","Preceded by Daṇḍanāthā (Vārāhī) on the Kiricakra chariot"],
+[71,"Jvālāmālinikākṣipta-vahni-prākāra-madhyagā","Standing within the rampart of fire cast by Jvālāmālinī"],
+[72,"Bhaṇḍasainya-vadhodyukta-śakti-vikrama-harṣitā","Delighted by the valor of her Śaktis destroying Bhaṇḍa's armies"],
+[73,"Nityā-parākramāṭopa-nirīkṣaṇa-samutsukā","Eager to behold the heroic exploits of the Nityā goddesses"],
+[74,"Bhaṇḍaputra-vadhodyukta-bālā-vikrama-nanditā","Rejoicing in young Bālā's valor as she slays Bhaṇḍa's sons"],
+[75,"Mantriṇyambā-viracita-viṣaṅga-vadha-toṣitā","Pleased by Mother Mantriṇī's slaying of the demon Viṣaṅga"],
+[76,"Viśukra-prāṇaharaṇa-vārāhī-vīrya-nanditā","Delighted by Vārāhī's might in taking Viśukra's life"],
+[77,"Kāmeśvara-mukhāloka-kalpita-śrī-gaṇeśvarā","From whose glance at Kāmeśvara's face Lord Gaṇeśa was born"],
+[78,"Mahāgaṇeśa-nirbhinna-vighnayantra-praharṣitā","Overjoyed when great Gaṇeśa shattered the yantra of obstacles"],
+[79,"Bhaṇḍāsurendra-nirmukta-śastra-pratyastra-varṣiṇī","Raining counter-missiles against every weapon Bhaṇḍāsura released"],
+[80,"Karāṅguli-nakhotpanna-nārāyaṇa-daśākṛtiḥ","From whose fingernails sprang the ten forms of Nārāyaṇa"],
+[81,"Mahā-pāśupatāstrāgni-nirdagdhāsura-sainikā","Who burned the demon armies with the fire of the great Pāśupata missile"],
+[82,"Kāmeśvarāstra-nirdagdha-sabhaṇḍāsura-śūnyakā","Who burned Bhaṇḍāsura together with his city Śūnyaka by the Kāmeśvara missile"],
+[83,"Brahmopendra-mahendrādi-deva-saṁstuta-vaibhavā","Whose glory is praised by Brahmā, Viṣṇu, Indra and all the gods"],
+[84,"Haranetrāgni-sandagdha-kāma-sañjīvanauṣadhiḥ","The life-restoring medicine for Kāma, burned by the fire of Śiva's eye"]
+]},
+{
+id:"g6", title:"85–108 · The subtle ascent", desc:"Her mantra-body, the secret paths, and the rise of Kuṇḍalinī through the chakras to the thousand-petaled lotus.",
+names:[
+[85,"Śrīmad-vāgbhava-kūṭaika-svarūpa-mukha-paṅkajā","Whose lotus face is the Vāgbhava section of the sacred mantra"],
+[86,"Kaṇṭhādhaḥ-kaṭi-paryanta-madhyakūṭa-svarūpiṇī","Whose form from neck to waist is the mantra's middle section"],
+[87,"Śakti-kūṭaikatāpanna-kaṭyadho-bhāga-dhāriṇī","Whose form below the waist is the Śakti section of the mantra"],
+[88,"Mūla-mantrātmikā","The very soul of the root mantra"],
+[89,"Mūlakūṭa-traya-kalebarā","Whose body is the three sections of the root mantra"],
+[90,"Kulāmṛtaika-rasikā","Who delights in the sole nectar of the sahasrāra"],
+[91,"Kula-saṅketa-pālinī","The guardian of the secret doctrine of Kula"],
+[92,"Kulāṅganā","The noble lady of the Kula path"],
+[93,"Kulāntasthā","Who resides within the Kula"],
+[94,"Kaulinī","The essence of the Kaula way"],
+[95,"Kula-yoginī","The yoginī of the Kula path"],
+[96,"Akulā","Yet also beyond all Kula"],
+[97,"Samayāntasthā","Abiding within Samaya, the inner worship"],
+[98,"Samayācāra-tatparā","Devoted to those who worship her inwardly"],
+[99,"Mūlādhāraika-nilayā","Whose primary abode is the mūlādhāra chakra"],
+[100,"Brahmagranthi-vibhedinī","Who pierces the knot of Brahmā"],
+[101,"Maṇipūrāntar-uditā","Who rises within the maṇipūra chakra"],
+[102,"Viṣṇugranthi-vibhedinī","Who pierces the knot of Viṣṇu"],
+[103,"Ājñā-cakrāntarālasthā","Who dwells within the ājñā chakra"],
+[104,"Rudragranthi-vibhedinī","Who pierces the knot of Rudra"],
+[105,"Sahasrārāmbujārūḍhā","Who ascends the thousand-petaled lotus"],
+[106,"Sudhā-sārābhi-varṣiṇī","Who showers down streams of nectar"],
+[107,"Taḍillatā-samaruciḥ","Radiant as a flash of lightning"],
+[108,"Ṣaṭ-cakropari-saṁsthitā","Enthroned above the six chakras"]
+]}
+];
+const ALL = GROUPS.flatMap(g=>g.names);
+
+/* ================= Hero lotus petals ================= */
+(function(){
+  const ring=document.getElementById('petal-ring');
+  let s='';
+  for(let i=0;i<16;i++){
+    const a=i*22.5;
+    s+=`<path d="M250,82 Q266,105 250,128 Q234,105 250,82" transform="rotate(${a} 250 250)"/>`;
+  }
+  ring.innerHTML=s;
+})();
+
+/* ================= Navigation ================= */
+const navBtns=document.querySelectorAll('nav button');
+navBtns.forEach(b=>b.addEventListener('click',()=>{
+  navBtns.forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('section.page').forEach(p=>p.classList.remove('visible'));
+  document.getElementById('page-'+b.dataset.page).classList.add('visible');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* ================= Names browser ================= */
+const tabsEl=document.getElementById('group-tabs');
+const descEl=document.getElementById('group-desc');
+const listEl=document.getElementById('names-list');
+GROUPS.forEach((g,i)=>{
+  const c=document.createElement('button');
+  c.className='chip'+(i===0?' active':'');
+  c.textContent=g.title;
+  c.addEventListener('click',()=>{
+    tabsEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    renderGroup(g);
+  });
+  tabsEl.appendChild(c);
+});
+function renderGroup(g){
+  descEl.textContent=g.desc;
+  listEl.innerHTML=g.names.map(([n,iast,m])=>`
+    <div class="name-row">
+      <div class="name-num">${n}</div>
+      <div><div class="name-iast">${iast}</div><div class="name-meaning">${m}</div></div>
+    </div>`).join('');
+}
+renderGroup(GROUPS[0]);
+
+/* ================= Set selectors ================= */
+function fillSelect(sel){
+  sel.innerHTML='<option value="all">All 108 names</option>'+
+    GROUPS.map((g,i)=>`<option value="${i}">${g.title}</option>`).join('');
+}
+const flashGroupSel=document.getElementById('flash-group');
+const quizGroupSel=document.getElementById('quiz-group');
+fillSelect(flashGroupSel); fillSelect(quizGroupSel);
+function getSet(v){return v==='all'?ALL:GROUPS[+v].names;}
+
+/* ================= Flashcards ================= */
+let deck=[], idx=0, done=new Set();
+const cardEl=document.getElementById('flashcard');
+const frontT=document.getElementById('front-text'), backT=document.getElementById('back-text');
+const frontL=document.getElementById('front-label'), backL=document.getElementById('back-label');
+const countEl=document.getElementById('flash-count');
+const malaEl=document.getElementById('mala');
+const dirSel=document.getElementById('flash-dir');
+
+function buildMala(){
+  malaEl.innerHTML='';
+  for(let i=0;i<deck.length;i++){
+    const b=document.createElement('div');
+    b.className='bead'; malaEl.appendChild(b);
+  }
+}
+function paintMala(){
+  const beads=malaEl.children;
+  for(let i=0;i<beads.length;i++){
+    beads[i].className='bead'+(done.has(i)?' done':'')+(i===idx?' now':'');
+  }
+}
+function showCard(){
+  cardEl.classList.remove('flipped');
+  const [n,iast,m]=deck[idx];
+  const n2m = dirSel.value==='n2m';
+  frontL.textContent = n2m ? `Name ${n}` : `Meaning · ${n}`;
+  backL.textContent  = n2m ? 'Meaning' : 'Name';
+  frontT.textContent = n2m ? iast : m;
+  backT.textContent  = n2m ? m : iast;
+  countEl.textContent = `Card ${idx+1} of ${deck.length} · ${done.size} completed`;
+  paintMala();
+}
+function newDeck(shuffle){
+  deck=[...getSet(flashGroupSel.value)];
+  if(shuffle) deck.sort(()=>Math.random()-.5);
+  idx=0; done=new Set(); buildMala(); showCard();
+}
+cardEl.addEventListener('click',()=>cardEl.classList.toggle('flipped'));
+cardEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cardEl.classList.toggle('flipped');}});
+document.getElementById('flash-flip').addEventListener('click',()=>cardEl.classList.toggle('flipped'));
+document.getElementById('flash-next').addEventListener('click',()=>{
+  done.add(idx);
+  idx=(idx+1)%deck.length;
+  showCard();
+});
+document.getElementById('flash-prev').addEventListener('click',()=>{
+  idx=(idx-1+deck.length)%deck.length; showCard();
+});
+document.getElementById('flash-shuffle').addEventListener('click',()=>newDeck(true));
+flashGroupSel.addEventListener('change',()=>newDeck(false));
+dirSel.addEventListener('change',showCard);
+newDeck(false);
+
+/* ================= Quiz ================= */
+let qs=[], qi=0, score=0;
+const quizBox=document.getElementById('quiz-box'), quizResult=document.getElementById('quiz-result');
+const qMeta=document.getElementById('quiz-meta'), qQ=document.getElementById('quiz-q');
+const qOpts=document.getElementById('quiz-opts'), qFb=document.getElementById('quiz-feedback');
+
+function pick(arr,n,excl){
+  const pool=arr.filter(x=>x!==excl);
+  const out=[];
+  while(out.length<n && pool.length){
+    const i=Math.floor(Math.random()*pool.length);
+    out.push(pool.splice(i,1)[0]);
+  }
+  return out;
+}
+function startQuiz(){
+  const set=getSet(quizGroupSel.value);
+  const chosen=pick(set,Math.min(10,set.length),null);
+  qs=chosen.map(item=>{
+    const n2m=Math.random()<.5;
+    const distract=pick(set,3,item);
+    const opts=[item,...distract].sort(()=>Math.random()-.5);
+    return {item,n2m,opts};
+  });
+  qi=0; score=0;
+  quizResult.style.display='none';
+  quizBox.style.display='block';
+  showQ();
+}
+function showQ(){
+  const {item,n2m,opts}=qs[qi];
+  qMeta.textContent=`Question ${qi+1} of ${qs.length}`;
+  qQ.textContent = n2m
+    ? `What does “${item[1]}” mean?`
+    : `Which name means: “${item[2]}”?`;
+  qFb.textContent='';
+  qOpts.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.textContent = n2m ? o[2] : o[1];
+    b.addEventListener('click',()=>answer(b,o,item,n2m));
+    qOpts.appendChild(b);
+  });
+}
+function answer(btn,o,item,n2m){
+  qOpts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+  const right = o===item;
+  if(right){btn.classList.add('correct');score++;qFb.textContent='Correct — beautifully done.';}
+  else{
+    btn.classList.add('wrong');
+    qOpts.querySelectorAll('.opt').forEach(x=>{
+      if(x.textContent===(n2m?item[2]:item[1])) x.classList.add('correct');
+    });
+    qFb.textContent=`Name ${item[0]}: ${item[1]} — “${item[2]}”`;
+  }
+  setTimeout(()=>{ qi++; qi<qs.length ? showQ() : finishQuiz(); }, right?1100:2600);
+}
+function finishQuiz(){
+  quizBox.style.display='none';
+  quizResult.style.display='block';
+  document.getElementById('quiz-score').textContent=`${score} / ${qs.length}`;
+  const pct=score/qs.length;
+  document.getElementById('quiz-remark').textContent =
+    pct===1 ? 'Perfect — the names are becoming your own. oṁ śrī mātre namaḥ.' :
+    pct>=.7 ? 'Very good. Revisit the ones you missed in the flashcards, and they will settle in.' :
+    pct>=.4 ? 'A solid start. Read the cluster again in The Names, then chant it aloud before retrying.' :
+    'Every mantra begins with the first repetition. Study one small cluster and try that set alone.';
+}
+document.getElementById('quiz-start').addEventListener('click',startQuiz);
+document.getElementById('quiz-again').addEventListener('click',startQuiz);
+</script>
+</body>
+</html>
